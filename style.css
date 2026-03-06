@@ -1,0 +1,395 @@
+/*
+ * Sistema de Tarefas - Estilos CSS
+ * Desenvolvido por lev5n
+ * GitHub: https://github.com/lev5n
+ * © 2026 - Todos os direitos reservados
+ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 100%);
+    color: #ffffff;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+h2 {
+    font-size: 2.5em;
+    margin-bottom: 30px;
+    text-align: center;
+    background: linear-gradient(135deg, #e50914 0%, #ff6b35 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+h3 {
+    font-size: 1.5em;
+    margin: 20px 0 15px 0;
+    text-align: center;
+    color: #e50914;
+}
+
+input {
+    display: block;
+    width: 100%;
+    margin: 12px auto;
+    padding: 14px 16px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(229, 9, 20, 0.3);
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 1em;
+    transition: all 0.3s ease;
+}
+
+input:focus {
+    outline: none;
+    background: rgba(255, 255, 255, 0.15);
+    border-color: #e50914;
+    box-shadow: 0 0 15px rgba(229, 9, 20, 0.4);
+}
+
+input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+button {
+    padding: 14px 30px;
+    margin: 12px auto;
+    background: linear-gradient(135deg, #e50914 0%, #ff6b35 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(229, 9, 20, 0.3);
+    display: block;
+    width: 100%;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(229, 9, 20, 0.5);
+    background: linear-gradient(135deg, #ff6b35 0%, #e50914 100%);
+}
+
+button:active {
+    transform: translateY(-1px);
+}
+
+ul {
+    list-style: none;
+    margin: 20px 0;
+}
+
+li {
+    background: rgba(229, 9, 20, 0.1);
+    border-left: 4px solid #e50914;
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 6px;
+    font-size: 1.05em;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+li:hover {
+    background: rgba(229, 9, 20, 0.2);
+    transform: translateX(5px);
+    box-shadow: 0 4px 12px rgba(229, 9, 20, 0.3);
+}
+
+select {
+    display: block;
+    width: 100%;
+    margin: 12px auto;
+    padding: 14px 16px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(229, 9, 20, 0.3);
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 1em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+select:focus {
+    outline: none;
+    background: rgba(255, 255, 255, 0.15);
+    border-color: #e50914;
+    box-shadow: 0 0 15px rgba(229, 9, 20, 0.4);
+}
+
+select option {
+    background: #1a1a1a;
+    color: #ffffff;
+}
+
+p {
+    text-align: center;
+    margin: 15px 0;
+    font-size: 1.05em;
+    color: #ff6b35;
+    font-weight: 500;
+    min-height: 25px;
+}
+
+a {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    color: #e50914;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1em;
+    transition: all 0.3s ease;
+}
+
+a:hover {
+    color: #ff6b35;
+    text-decoration: underline;
+}
+
+hr {
+    border: none;
+    height: 1px;
+    background: linear-gradient(to right, transparent, #e50914, transparent);
+    margin: 30px 0;
+}
+
+.header-logout {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    gap: 10px;
+}
+
+.header-logout h2 {
+    margin: 0;
+    flex: 1;
+}
+
+.btn-logout {
+    padding: 10px 20px;
+    margin: 0;
+    width: auto;
+    font-size: 0.9em;
+    background: linear-gradient(135deg, #ff6b35 0%, #e50914 100%);
+}
+
+.btn-logout:hover {
+    background: linear-gradient(135deg, #e50914 0%, #ff6b35 100%);
+}
+
+.btn-admin {
+    padding: 10px 20px;
+    background: linear-gradient(135deg, #1e90ff 0%, #0066cc 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.9em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(30, 144, 255, 0.3);
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-admin:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(30, 144, 255, 0.5);
+    background: linear-gradient(135deg, #0066cc 0%, #1e90ff 100%);
+}
+
+.data-box {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(229, 9, 20, 0.3);
+    border-radius: 8px;
+    padding: 20px;
+    margin: 15px 0;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.admin-table th {
+    background: rgba(229, 9, 20, 0.2);
+    border-bottom: 2px solid #e50914;
+    padding: 12px;
+    text-align: left;
+    font-weight: 600;
+    color: #ff6b35;
+}
+
+.admin-table td {
+    border-bottom: 1px solid rgba(229, 9, 20, 0.1);
+    padding: 10px 12px;
+    color: #ffffff;
+}
+
+.admin-table tr:hover {
+    background: rgba(229, 9, 20, 0.1);
+}
+
+.usuario-tarefas {
+    background: rgba(255, 255, 255, 0.08);
+    border-left: 4px solid #1e90ff;
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 6px;
+}
+
+.usuario-tarefas h4 {
+    margin: 0 0 10px 0;
+    color: #1e90ff;
+    font-size: 1.1em;
+}
+
+.usuario-tarefas ul {
+    margin: 0;
+}
+
+.usuario-tarefas li {
+    background: rgba(229, 9, 20, 0.15);
+    margin: 8px 0;
+}
+
+.btn-delete {
+    padding: 6px 12px;
+    background: linear-gradient(135deg, #ff4444 0%, #cc0000 100%);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.85em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+}
+
+.btn-delete:hover {
+    transform: scale(1.05);
+    background: linear-gradient(135deg, #cc0000 0%, #ff4444 100%);
+}
+
+.info-box {
+    background: rgba(30, 144, 255, 0.15);
+    border: 1px solid rgba(30, 144, 255, 0.5);
+    border-radius: 8px;
+    padding: 15px;
+    margin: 20px auto;
+    width: 100%;
+    text-align: center;
+}
+
+.info-box p {
+    margin: 8px 0;
+    font-size: 0.95em;
+}
+
+.btn-teste {
+    padding: 10px 25px;
+    margin: 10px auto;
+    background: linear-gradient(135deg, #1e90ff 0%, #0066cc 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.9em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    display: block;
+    width: auto;
+}
+
+.btn-teste:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(30, 144, 255, 0.5);
+    background: linear-gradient(135deg, #0066cc 0%, #1e90ff 100%);
+}
+
+/* Marca d'água e direitos autorais */
+body::after {
+    content: "© 2026 - Sistema desenvolvido por lev5n | GitHub: https://github.com/lev5n";
+    position: fixed;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.3);
+    text-align: center;
+    z-index: 1000;
+    pointer-events: none;
+    font-family: 'Segoe UI', sans-serif;
+    letter-spacing: 0.5px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+body::before {
+    content: "🔒 Sistema Protegido - Todos os direitos reservados";
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.2);
+    text-align: right;
+    z-index: 1000;
+    pointer-events: none;
+    font-family: 'Segoe UI', sans-serif;
+    transform: rotate(-15deg);
+    letter-spacing: 1px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* Link invisível para GitHub (para SEO e proteção) */
+.github-link {
+    position: absolute;
+    top: -100px;
+    left: -100px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.copyright-notice {
+    background: rgba(229, 9, 20, 0.1);
+    border: 1px solid rgba(229, 9, 20, 0.3);
+    border-radius: 8px;
+    padding: 15px;
+    margin: 20px 0;
+    text-align: center;
+    font-size: 0.9em;
+}
+
+.copyright-notice a {
+    color: #e50914;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.copyright-notice a:hover {
+    text-decoration: underline;
+}

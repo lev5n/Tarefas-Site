@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+    <link rel="stylesheet" href="style.css">
+    <meta name="author" content="lev5n">
+    <meta name="description" content="Sistema de tarefas desenvolvido por lev5n - https://github.com/lev5n">
+    <link rel="canonical" href="https://github.com/lev5n">
+</head>
+
+<body>
+<div class="github-link">
+    <a href="https://github.com/lev5n" target="_blank">Sistema desenvolvido por lev5n</a>
+</div>
+
+<div class="container">
+    <h2>🎬 Login</h2>
+
+    <input type="text" id="usuario" placeholder="Usuário">
+    <input type="password" id="senha" placeholder="Senha">
+
+    <button onclick="login()">Entrar</button>
+
+    <p id="msg"></p>
+
+    <div class="info-box">
+        <p><strong>🧪 Usuários de teste:</strong></p>
+        <p>Usuário: <strong>teste</strong> | Senha: <strong>123</strong></p>
+        <button onclick="preencherTeste()" class="btn-teste">Preencher dados de teste</button>
+    </div>
+
+    <a href="cadastro.html">Criar nova conta</a>
+</div>
+
+<script src="script.js"></script>
+<script>
+    // inicializar app com usuário de teste
+    inicializarApp();
+</script>
+
+</body>
+</html>

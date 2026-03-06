@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Painel Administrativo</title>
+<link rel="stylesheet" href="style.css">
+<meta name="author" content="lev5n">
+<meta name="description" content="Sistema de tarefas desenvolvido por lev5n - https://github.com/lev5n">
+<link rel="canonical" href="https://github.com/lev5n">
+</head>
+
+<body>
+<div class="github-link">
+    <a href="https://github.com/lev5n" target="_blank">Sistema desenvolvido por lev5n</a>
+</div>
+
+<div class="container" id="loginAdmin">
+    <h2>🔐 Login Administrativo</h2>
+
+    <input type="text" id="usuarioAdmin" placeholder="Usuário Admin">
+    <input type="password" id="senhaAdmin" placeholder="Senha Admin">
+
+    <button onclick="fazerLoginAdmin()">Entrar no Painel</button>
+
+    <p id="msgAdmin"></p>
+
+    <a href="index.html">Voltar para login</a>
+</div>
+
+<div class="container" id="painelAdmin" style="display:none;">
+    <div class="header-logout">
+        <h2>📊 Painel Administrativo</h2>
+        <button class="btn-logout" onclick="sairAdmin()">Sair Admin</button>
+    </div>
+
+    <hr>
+
+    <h3>👥 Usuários Cadastrados</h3>
+    <div id="listaUsuarios" class="data-box">
+        <p>Carregando...</p>
+    </div>
+
+    <hr>
+
+    <h3>📝 Histórico de Logins</h3>
+    <div id="historicoLogins" class="data-box">
+        <p>Carregando...</p>
+    </div>
+
+    <hr>
+
+    <h3>✓ Tarefas por Usuário</h3>
+    <div id="tarefasPorUsuario" class="data-box">
+        <p>Carregando...</p>
+    <hr>
+
+    <div class="copyright-notice">
+        <p>🔒 <strong>Sistema Protegido</strong> - Desenvolvido por <a href="https://github.com/lev5n" target="_blank">lev5n</a></p>
+        <p>© 2026 - Todos os direitos reservados. Uso não autorizado é proibido.</p>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+<script>
+    // verificar se é admin ao carregar página
+    function verificarAdmin(){
+        let adminLogado = localStorage.getItem("adminLogado");
+        
+        if(adminLogado){
+            document.getElementById("loginAdmin").style.display = "none";
+            document.getElementById("painelAdmin").style.display = "block";
+            carregarDadosAdmin();
+        }
+    }
+
+    // fazer login como admin
+    function fazerLoginAdmin(){
+        let usuario = document.getElementById("usuarioAdmin").value;
+        let senha = document.getElementById("senhaAdmin").value;
+
+        let adminCredenciais = {usuario: "admin", senha: "admin123"};
+
+        if(usuario === adminCredenciais.usuario && senha === adminCredenciais.senha){
+            localStorage.setItem("adminLogado", true);
+            document.getElementById("loginAdmin").style.display = "none";
+            document.getElementById("painelAdmin").style.display = "block";
+            carregarDadosAdmin();
+        } else {
+            document.getElementById("msgAdmin").innerText = "❌ Credenciais de admin inválidas";
+        }
+    }
+
+    // sair do painel admin
+    function sairAdmin(){
+        if(confirm("Deseja sair do painel administrativo?")){
+            localStorage.removeItem("adminLogado");
+            document.getElementById("loginAdmin").style.display = "block";
+            document.getElementById("painelAdmin").style.display = "none";
+            document.getElementById("usuarioAdmin").value = "";
+            document.getElementById("senhaAdmin").value = "";
+            document.getElementById("msgAdmin").innerText = "";
+        }
+    }
+
+    // carregar dados do admin
+    function carregarDadosAdmin(){
+        carregarUsuarios();
+        carregarHistoricoLogins();
+        carregarTarefasPorUsuario();
+    }
+
+    function carregarUsuarios(){
+        let todosUsuarios = JSON.parse(localStorage.getItem("listaUsuarios")) || [];
+        let div = document.getElementById("listaUsuarios");
+
+        if(todosUsuarios.length === 0){
+            div.innerHTML = "<p>Nenhum usuário cadastrado</p>";
+            return;
+        }
+
+        let html = "<table class='admin-table'>";
+        html += "<tr><th>Usuário</th><th>Data Criação</th><th>Ação</th></tr>";
+
+        todosUsuarios.forEach((usuario, index) => {
+            html += "<tr>";
+            html += "<td>" + usuario.usuario + "</td>";
+            html += "<td>" + usuario.dataCriacao + "</td>";
+            html += "<td><button class='btn-delete' onclick='deletarUsuario(\"" + usuario.usuario + "\")'>🗑️ Deletar</button></td>";
+            html += "</tr>";
+        });
+
+        html += "</table>";
+        div.innerHTML = html;
+    }
+
+    function carregarHistoricoLogins(){
+        let historicoLogins = JSON.parse(localStorage.getItem("historicoLogins")) || [];
+        let div = document.getElementById("historicoLogins");
+
+        if(historicoLogins.length === 0){
+            div.innerHTML = "<p>Nenhum login registrado</p>";
+            return;
+        }
+
+        let html = "<table class='admin-table'>";
+        html += "<tr><th>Usuário</th><th>Data/Hora</th></tr>";
+
+        historicoLogins.slice().reverse().forEach(login => {
+            html += "<tr>";
+            html += "<td>" + login.usuario + "</td>";
+            html += "<td>" + login.data + "</td>";
+            html += "</tr>";
+        });
+
+        html += "</table>";
+        div.innerHTML = html;
+    }
+
+    function carregarTarefasPorUsuario(){
+        let todosBD = JSON.parse(localStorage.getItem("bancoDados")) || {};
+        let div = document.getElementById("tarefasPorUsuario");
+
+        if(Object.keys(todosBD).length === 0){
+            div.innerHTML = "<p>Nenhuma tarefa registrada</p>";
+            return;
+        }
+
+        let html = "";
+
+        for(let usuario in todosBD){
+            html += "<div class='usuario-tarefas'>";
+            html += "<h4>👤 " + usuario + "</h4>";
+            
+            if(todosBD[usuario].tarefas.length === 0){
+                html += "<p style='color: #999;'>Sem tarefas</p>";
+            } else {
+                html += "<ul>";
+                todosBD[usuario].tarefas.forEach(tarefa => {
+                    html += "<li>" + tarefa + "</li>";
+                });
+                html += "</ul>";
+            }
+            
+            html += "</div>";
+        }
+
+        div.innerHTML = html;
+    }
+
+    function deletarUsuario(usuario){
+        if(confirm("Tem certeza que deseja deletar o usuário " + usuario + "?")){
+            let todosUsuarios = JSON.parse(localStorage.getItem("listaUsuarios")) || [];
+            todosUsuarios = todosUsuarios.filter(u => u.usuario !== usuario);
+            localStorage.setItem("listaUsuarios", JSON.stringify(todosUsuarios));
+
+            let todosBD = JSON.parse(localStorage.getItem("bancoDados")) || {};
+            delete todosBD[usuario];
+            localStorage.setItem("bancoDados", JSON.stringify(todosBD));
+
+            carregarUsuarios();
+            carregarTarefasPorUsuario();
+        }
+    }
+
+    // verificar ao abrir
+    verificarAdmin();
+</script>
+
+</body>
+</html>

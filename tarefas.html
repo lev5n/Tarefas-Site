@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Tarefas</title>
+<link rel="stylesheet" href="style.css">
+<meta name="author" content="lev5n">
+<meta name="description" content="Sistema de tarefas desenvolvido por lev5n - https://github.com/lev5n">
+<link rel="canonical" href="https://github.com/lev5n">
+</head>
+
+<body>
+<div class="github-link">
+    <a href="https://github.com/lev5n" target="_blank">Sistema desenvolvido por lev5n</a>
+</div>
+
+<div class="container">
+    <div class="header-logout">
+        <h2>✓ Minhas Tarefas</h2>
+        <a href="admin.html" class="btn-admin">📊 Admin</a>
+        <button class="btn-logout" onclick="logout()">Sair</button>
+    </div>
+
+    <input type="text" id="tarefa" placeholder="Adicione uma nova tarefa...">
+    <button onclick="adicionar()">➕ Adicionar</button>
+
+    <ul id="lista"></ul>
+
+    <hr>
+
+    <h3>🗑️ Remover Tarefa</h3>
+    <select id="tarefasSeletor">
+        <option value="">Selecione uma tarefa para apagar</option>
+    </select>
+    <button onclick="apagarTarefaSelecionada()">🗑️ Apagar Selecionada</button>
+</div>
+
+<script src="script.js"></script>
+<script>
+    // carregar tarefas ao abrir a página
+    carregarTarefas();
+</script>
+
+</body>
+</html>
