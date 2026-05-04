@@ -17,11 +17,6 @@ Sistema web completo de gerenciamento de tarefas com autenticação de usuários
 3. Ou cadastre um novo usuário
 4. Adicione e gerencie suas tarefas
 
-## 🔐 Painel Admin
-- **Usuário:** `admin`
-- **Senha:** `admin123`
-- Acesso completo a todos os dados do sistema
-
 ## 🛡️ Proteção contra Plágio
 Este sistema é propriedade intelectual de **lev5n**.
 - Todos os direitos reservados
